@@ -1,0 +1,1 @@
+Do not view the same file more than once in a task unless it has changed. If the fix isn't clear after reading a file stop and ask me instead of re-reading.

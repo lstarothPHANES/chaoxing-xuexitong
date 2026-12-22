@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      width: 370px;
+      margin: 0;
+      padding: 12px;
+      font-family: "Microsoft YaHei", system-ui, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: normal;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: #eff6ff;
+      color: #2563eb;
+    }
+    .row-2 {
+      display: flex;
+      gap: 8px;
+    }
+    .row-2 .field {
+      flex: 1;
+    }
+    .presets {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .preset-btn {
+      flex: 1;
+      padding: 5px 3px;
+      font-size: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      color: #2563eb;
+    }
+    .field {
+      margin-bottom: 7px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #475569;
+    }
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #fff;
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin: 6px 0 8px;
+      font-size: 12px;
+      color: #334155;
+    }
+    .checks label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: normal;
+      margin: 0;
+      cursor: pointer;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    button.primary {
+      flex: 2;
+      padding: 8px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary:hover {
+      background: #1d4ed8;
+    }
+    button.success {
+      flex: 2;
+      padding: 8px;
+      background: #059669;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.success:hover {
+      background: #047857;
+    }
+    button.danger {
+      flex: 1;
+      padding: 8px;
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.test-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.test-btn:hover {
+      background: #dbeafe;
+    }
+    .status-text {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #059669;
+      min-height: 15px;
+    }
+    details {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #475569;
+      background: #f8fafc;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px dashed #cbd5e1;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #2563eb;
+    }
+    .hint {
+      font-size: 11px;
+      color: #b45309;
+      margin: 4px 0 6px;
+      line-height: 1.4;
+    }
+    .log-toolbar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .log-btn {
+      flex: 1;
+      padding: 4px 6px;
+      font-size: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+    }
+    .log-btn:hover {
+      background: #e2e8f0;
+    }
+    #logViewer {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 8px;
+      height: 135px;
+      overflow-y: auto;
+      font-family: Consolas, "Microsoft YaHei", monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <!-- 模块一：后台自动刷课 -->
+  <div class="card">
+    <h3>
+      <span>📺 后台自动刷课</span>
+      <span class="badge">v3.9.2 防空转与双通道校验</span>
+    </h3>
+
+    <div class="row-2">
+      <div class="field">
+        <label>视频倍速（防回退推荐1x）</label>
+        <select id="playbackRate">
+          <option value="1" selected>1.0x 原速（防回退推荐）</option>
+          <option value="1.5">1.5x 倍速</option>
+          <option value="2">2.0x 倍速</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>文档阅读翻页速度</label>
+        <select id="docSpeed">
+          <option value="normal" selected>标准翻页（防风控推荐）</option>
+          <option value="fast">快速翻页</option>
+          <option value="turbo">极速翻页</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>单篇阅读防风控安全停留时长（未满时长不切章）</label>
+      <select id="minDocStaySec">
+        <option value="20" selected>20 秒（推荐，叠加随机抖动防清零）</option>
+        <option value="30">30 秒（高安全防风控）</option>
+        <option value="12">12 秒（适中）</option>
+        <option value="0">0 秒（不限制，不推荐）</option>
+      </select>
+    </div>
+
+    <div class="checks">
+      <label><input type="checkbox" id="strictServerVerify" checked /> 切章前校验服务端真绿标</label>
+      <label><input type="checkbox" id="autoNext" checked /> 自动进入下一章</label>
+      <label><input type="checkbox" id="autoVideoQuiz" checked /> 视频弹窗AI答</label>
+      <label><input type="checkbox" id="autoChapterQuiz" checked /> 章节测验AI自动答</label>
+      <label><input type="checkbox" id="autoSubmitQuiz" checked /> 测验答完自动提交</label>
+      <label><input type="checkbox" id="safePassLimit" checked /> 及格线测验仅暂存</label>
+      <label><input type="checkbox" id="visualCheck" checked /> 视觉过验证码/判阅读</label>
+    </div>
+
+    <details open>
+      <summary>独立视觉模型配置（破解加密字体去噪 OCR + 过验证码）</summary>
+      <div class="hint">已内置隐形干扰字符过滤与 1040px 高清 PNG 绘制；填好 Key 后可点下方按钮测通。</div>
+      <div class="presets" style="margin-bottom: 6px;">
+        <button class="preset-btn" id="presetVisionZhipu">智谱免费视觉</button>
+        <button class="preset-btn" id="presetVisionAliyun">百炼 Qwen-VL</button>
+        <button class="preset-btn" id="presetVisionSilicon">硅基 Qwen2.5-VL</button>
+      </div>
+      <div class="field">
+        <label>视觉模型 Base URL</label>
+        <input type="text" id="visionBaseUrl" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1" />
+      </div>
+      <div class="field">
+        <label>视觉模型名称</label>
+        <input type="text" id="visionModelName" placeholder="qwen3-vl-plus / glm-4v-flash" />
+      </div>
+      <div class="field" style="margin-bottom: 0;">
+        <label>视觉模型 API Key</label>
+        <input type="password" id="visionApiKey" placeholder="填视觉平台专属 Key（不可填 DeepSeek Key）" />
+      </div>
+      <button class="test-btn" id="testVisionBtn">🔍 测试视觉接口 / 自动匹配可用模型</button>
+    </details>
+
+    <div class="actions">
+      <button class="success" id="startCourseBtn">开始后台刷课</button>
+      <button class="danger" id="stopCourseBtn">停止刷课</button>
+    </div>
+    <div id="courseStatus" class="status-text"></div>
+  </div>
+
+  <!-- 模块二：作业 AI 自动作答 -->
+  <div class="card">
+    <h3>
+      <span>📝 作业 AI 自动作答</span>
+      <span class="badge">去干扰字 + 联网搜题</span>
+    </h3>
+
+    <div class="presets">
+      <button class="preset-btn" id="presetAliyunSearch">百炼联网(推荐)</button>
+      <button class="preset-btn" id="presetDeepseekR1">DeepSeek推理</button>
+      <button class="preset-btn" id="presetZhipuSearch">智谱免费联网</button>
+    </div>
+
+    <div class="field">
+      <label>识别模式</label>
+      <select id="mode">
+        <option value="dom">智能文本识别（自动过滤干扰字 + 加密字体视觉还原）</option>
+        <option value="vision">纯屏幕截图视觉识别（图片题专用）</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>API Base URL</label>
+      <input type="text" id="baseUrl" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1" />
+    </div>
+
+    <div class="field">
+      <label>模型名称 (Model)</label>
+      <input type="text" id="modelName" placeholder="qwen-plus / deepseek-reasoner / glm-4-flash" />
+    </div>
+
+    <div class="field" style="margin-bottom: 0;">
+      <label>API Key（需与上方 Base URL 所属平台一致）</label>
+      <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxx" />
+    </div>
+    <button class="test-btn" id="testMainBtn">🔍 测试答题接口（验证 Key 是否有效）</button>
+
+    <div class="checks" style="margin-top: 8px;">
+      <label><input type="checkbox" id="enableWebSearch" checked /> 开启联网搜题（百炼/智谱生效）</label>
+      <label><input type="checkbox" id="enableDoubleCheck" /> 开启二轮复核（易多耗额度，按需勾选）</label>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="startBtn">保存并开始作答</button>
+      <button class="danger" id="stopBtn">停止</button>
+    </div>
+    <div id="status" class="status-text"></div>
+  </div>
+
+  <!-- 模块三：运行日志排查面板 -->
+  <div class="card" style="margin-bottom: 0;">
+    <h3>
+      <span>📋 运行日志（问题排查）</span>
+      <span class="badge" id="logCount">0 条</span>
+    </h3>
+    <div class="log-toolbar">
+      <button class="log-btn" id="refreshLogsBtn">刷新</button>
+      <button class="log-btn" id="copyLogsBtn">复制日志</button>
+      <button class="log-btn" id="exportLogsBtn">导出 .txt</button>
+      <button class="log-btn" id="clearLogsBtn">清空</button>
+    </div>
+    <div id="logViewer">加载日志中...</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

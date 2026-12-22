@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "超星学习通 AI 自动作答与后台刷课助手",
+  "version": "3.9.2",
+  "description": "v3.9.2：SW双通道真绿标校验防Failed to fetch空转、防重做丢选、12000字上下文检索与盲审仲裁",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "超星 AI 答题与刷课助手"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.chaoxing.com/*"
+      ],
+      "js": [
+        "anti_pause.js"
+      ],
+      "all_frames": true,
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.chaoxing.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
